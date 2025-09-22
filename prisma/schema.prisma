@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://localhost:localhost@localhost:5432/testovoe?schema=public"
+}
+
+model User {
+  id   String @id @default(uuid())
+  name String
+  rank Int    @default(0)
+
+  matchAsA      Match[]      @relation("PlayerA")
+  matchAsB      Match[]      @relation("PlayerB")
+  winTournament Tournament[] @relation("winner_of_tournaments")
+  wins          Match[]      @relation("winner")
+
+  @@map("user")
+}
+
+model Tournament {
+  id     String @id @default(uuid())
+  name   String
+  status String @default("running")
+
+  winnerId              String?
+  winner_of_tournaments User?   @relation("winner_of_tournaments", fields: [winnerId], references: [id])
+  matches               Match[]
+
+  @@map("tournament")
+}
+
+model Match {
+  id           String @id @default(uuid())
+  tournamentId String
+
+  playerA_Id String
+  playerA    User   @relation("PlayerA", fields: [playerA_Id], references: [id])
+
+  playerB_Id String
+  playerB    User   @relation("PlayerB", fields: [playerB_Id], references: [id])
+
+  winnerId String?
+  winner   User?   @relation("winner", fields: [winnerId], references: [id])
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+
+  @@map("match")
+}
