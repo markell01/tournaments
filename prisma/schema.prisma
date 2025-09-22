@@ -10,7 +10,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = "postgresql://localhost:localhost@localhost:5432/testovoe?schema=public"
+  url      = env("DATABASE_URL")
 }
 
 model User {

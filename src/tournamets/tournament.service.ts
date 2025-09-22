@@ -21,7 +21,7 @@ export class TournamentService {
           const winner = await prisma.user.findUnique({
             where: { id: winnerId }
           })
-          
+
           participantsForNextRound.push(winner)
         }
 
@@ -52,47 +52,35 @@ export class TournamentService {
   }
 
   private createPairs(participants: { id: string, name: string, rank: number }[]) {
-    try {
-      const pairs: [string, string][] = [];
+    const pairs: [string, string][] = [];
 
-      for (let i = 0; i < participants.length; i += 2) {
-        pairs.push([participants[i].id, participants[i + 1].id])
-      }
-
-      return pairs;
-    } catch (err) {
-      return err;
+    for (let i = 0; i < participants.length; i += 2) {
+      pairs.push([participants[i].id, participants[i + 1].id])
     }
+
+    return pairs;
   }
 
   private async match(pair: [string, string], tournamentId: string) {
-    try {
-      const scoreA = Math.floor(Math.random() * 10) + 1;
-      const scoreB = Math.floor(Math.random() * 10) + 1;
-      const winner = scoreA > scoreB ? pair[0] : pair[1];
+    const scoreA = Math.floor(Math.random() * 10) + 1;
+    const scoreB = Math.floor(Math.random() * 10) + 1;
+    const winner = scoreA > scoreB ? pair[0] : pair[1];
 
-      await prisma.match.create({
-        data: {
-          tournamentId,
-          winnerId: winner,
-          playerA_Id: pair[0],
-          playerB_Id: pair[1]
-        }
-      })
+    await prisma.match.create({
+      data: {
+        tournamentId,
+        winnerId: winner,
+        playerA_Id: pair[0],
+        playerB_Id: pair[1]
+      }
+    })
 
-      return winner;
-    } catch (err) {
-      throw err;
-    }
+    return winner;
   }
 
   async getMatches(tournamentId: string) {
-    try {
-      return await prisma.match.findMany({
-        where: { tournamentId }
-      })
-    } catch (err) {
-      throw err;
-    }
+    return await prisma.match.findMany({
+      where: { tournamentId }
+    })
   }
 }
