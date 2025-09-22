@@ -43,3 +43,22 @@ npm run dev
 
 Сервер запущен на http://localhost:3000
 
+## 📡 Основные эндпоинты
+
+### Пользователи
+- `POST /create-user` — создать пользователя  
+  ```json
+  { "name": "Alex" }
+  ```
+- `GET /get-users` — получить всех пользователей
+- `PATCH /update-user/:id` — обновить пользователя по ID
+- `DELETE /delete-user/:id` — удалить пользователя по ID
+- `GET /users/top` — топ-10 пользователей по рейтингу
+
+### Турниры
+
+- `POST /start-tournament` — запустить новый турнир (нужно передать name)
+  ```json
+  { "name": "Test Tournament" }
+  ```
+- `GET /tournaments/:id/matches` — получить список матчей турнира по ID
